@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Valen 💌</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      background: url('https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+    }
+
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(6px);
+      min-height: 100vh;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carta {
+      background: url('https://www.transparenttextures.com/patterns/old-mathematics.png');
+      background-color: #fffaf0;
+      border: 2px solid #f8bbd0;
+      border-radius: 20px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+      padding: 50px;
+      max-width: 680px;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: #3b2f2f;
+      line-height: 1.8;
+    }
+
+    .botones {
+      margin-top: 30px;
+    }
+
+    button {
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1em;
+      border-radius: 10px;
+      margin: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #d81b60;
+      transform: scale(1.1);
+    }
+
+    .respuesta {
+      margin-top: 30px;
+      font-size: 1.5em;
+      display: none;
+    }
+
+    .corazon {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: flotar 6s infinite ease-in;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    .corazon::before,
+    .corazon::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .corazon::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .corazon::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes flotar {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-800px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    iframe {
+      margin-top: 50px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="carta">
+      <h1>Para Valen 💖</h1>
+      <p>
+        Valen, desde que te vi, mi corazón empezó a escribir una historia contigo.  
+        Tu risa, tu mirada, tu forma de ser... todo en ti me tiene encantado.  
+        He soñado con este momento muchas veces, y ahora quiero decirte lo que siento con el corazón abierto:  
+        <strong>Me gustas muchísimo, y me encantaría que fueras mi novia.</strong>  
+        ¿Me das la oportunidad de caminar a tu lado?
+      </p>
+
+      <div class="botones">
+        <button onclick="responder(true)">Sí 💕</button>
+        <button onclick="responder(false)">No 😢</button>
+      </div>
+
+      <div class="respuesta" id="respuesta"></div>
+    </div>
+
+    <!-- Spotify (tu canción en tamaño pequeño) -->
+    <iframe style="border-radius:12px" 
+      src="https://open.spotify.com/embed/track/6U7yEVppOLVvWCKYnSAjC6?utm_source=generator" 
+      width="100%" height="152" frameborder="0" allowfullscreen="" 
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <script>
+    function responder(acepta) {
+      const mensaje = document.getElementById('respuesta');
+      if (acepta) {
+        mensaje.textContent = "¡Sí! 😍 ¡Has hecho feliz a alguien!";
+        mensaje.style.color = "#4caf50";
+      } else {
+        mensaje.textContent = "Oh... Está bien. Gracias por ser sincera 💔";
+        mensaje.style.color = "#f44336";
+      }
+      mensaje.style.display = "block";
+    }
+
+    // Corazones flotantes
+    for (let i = 0; i < 30; i++) {
+      const corazon = document.createElement('div');
+      corazon.className = 'corazon';
+      corazon.style.left = Math.random() * 100 + 'vw';
+      corazon.style.top = Math.random() * 100 + 100 + 'vh';
+      corazon.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.body.appendChild(corazon);
+    }
+  </script>
+</body>
+</html>
